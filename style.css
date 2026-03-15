@@ -1,0 +1,199 @@
+body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .titlebar {
+            background-color: #333;
+            padding: 10px 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .titlebar-item {
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* --- DROPDOWN --- */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            color: black;
+            min-width: 120px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 10;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .titlebar-item.dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content li {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dropdown-content li:last-child {
+            border-bottom: none;
+        }
+
+        /* Box 3 is purple, rest are white */
+        .box-3 {
+            background-color: purple;
+            color: white;
+        }
+
+        /* --- CARDS CONTAINER --- */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            flex-grow: 1;
+        }
+
+        /* --- CARD STYLES & FLIP ANIMATION --- */
+        .card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* The back of the card (what you see first) */
+        .card-back {
+            background: linear-gradient(135deg, #2c3e50, #c176d4);
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ecf0f1;
+        }
+
+        .card-back::after {
+            content: '✧';
+            font-size: 3rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* The front of the card (the actual tarot face) */
+        .card-front {
+            background-color: #fdfbf7;
+            color: #333;
+            transform: rotateY(180deg);
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 2px solid #d4af37;
+        }
+
+        .card-front h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .card-front img {
+            width: 80%;
+            flex-grow: 1;
+            object-fit: cover;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #ccc; /* Placeholder for image */
+        }
+
+        .card-front p {
+            margin: 0;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* --- RESPONSIVE CARD SIZING --- */
+        
+        /* Default (<300px) */
+        .card {
+            width: 120px;
+            height: 200px;
+        }
+
+        /* 600px - 900px */
+        @media (min-width: 600px) and (max-width: 900px) {
+            .card {
+                width: 160px;
+                height: 260px;
+            }
+        }
+
+        /* >900px */
+        @media (min-width: 900px) {
+            .card {
+                width: 220px;
+                height: 350px;
+            }
+        }
+
+        /* --- MEANING DISPLAY AREA --- */
+        #meaning-display {
+            display: none; /* Hidden until a card is clicked */
+            width: 100%;
+            background-color: #222;
+            padding: 20px;
+            box-sizing: border-box;
+            border-top: 2px solid #444;
+            min-height: 150px;
+        }
+
+        #reset-btn {
+            float: right;
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #reset-btn:hover {
+            background-color: darkred;
+        }
+
+        #meaning-text h2 {
+            margin-top: 0;
+            color: #d4af37;
+        }
